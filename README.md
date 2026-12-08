@@ -12,7 +12,7 @@ By Jeffrey Dyer. Free access without an account. The public interface reads save
 
 Edit config.json to change the register scope. This collection follows the CRTC English public proceedings list, telecom and broadcasting Part 1 entries posted from 2022. French subject text is searchable when supplied. The Commission retains rights to its records. We retain factual index fields and point directly to public filings without copying submissions or contact lists.
 
-scripts/collect.py uses the nine-digit application key, validates uniqueness and refuses unexpectedly short registers. It saves content-addressed annual files, records changed fields and links the preceding snapshot. Absence means only absence from the capture. The separate decision index progressively checks dated English HTML headings in bounded batches. Unverified dates stay blank. The TELUS annotation is a manual reading of Decision 2026-306. Recheck that ruling when editing it.
+scripts/collect.py uses the nine-digit application key, validates uniqueness and refuses unexpectedly short registers. It saves content-addressed annual files, records changed fields and links the preceding snapshot. Absence means only absence from the capture. On December 8, 2026 we corrected the broken register link for 2022-0102-8 after checking the application number in Broadcasting Decision 2022-131. Its original link remains in register_url. The resulting docs change records our correction. The separate decision index progressively checks dated English HTML headings in bounded batches. Unverified dates stay blank. The TELUS annotation is a manual reading of Decision 2026-306. Recheck that ruling when editing it.
 
 ## Collection and publication
 

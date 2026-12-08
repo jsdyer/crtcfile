@@ -29,11 +29,11 @@ async function start() {
     s.count +
     " telecom and broadcasting Part 1 applications posted since " +
     s.first +
-    ". Decision headings dated so far · " +
+    ". Ruling headings dated so far · " +
     s.dated +
     " of " +
     s.targets +
-    " distinct English HTML decision links. Other dates come from register labels. New listings and edits are recorded from our first snapshot onward.";
+    " distinct English HTML ruling links. Other dates come from register labels. New listings and edits are recorded from our first snapshot onward.";
   const keys = ["q", "sector", "stage", "kind"],
     p = query();
   for (const k of keys) $(k).value = p.get(k) || "";

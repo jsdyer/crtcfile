@@ -12,3 +12,9 @@ class Records(unittest.TestCase):
         self.assertIn(s["featured"], [r["id"] for r in rows])
         self.assertIsNone(c.safe("javascript:void(0)"))
         self.assertEqual(c.docdate("Letter 23 October 2026"), "2026-10-23")
+
+    def test_heading(self):
+        raw = b"<main><h1>Telecom Order CRTC 2026-12</h1><p>Gatineau, 17 July 26</p></main>"
+        self.assertEqual(c.ruling(raw)["date"], "2026-07-17")
+        with self.assertRaises(ValueError):
+            c.ruling(raw.replace(b"July 26", b"July 24"))

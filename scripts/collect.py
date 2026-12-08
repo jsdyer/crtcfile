@@ -77,6 +77,15 @@ def normalize(r):
         if "submit" in label.lower():
             continue
         item = dict(label=label, url=url, kind=kind, date=docdate(label))
+        # This register URL is malformed. The corrected ruling explicitly
+        # names application 2022-0102-8. Preserve the supplied href for audit.
+        if (
+            key == "202201028"
+            and url == "https://crtc.gc.ca/fengarchive/2022/2022-131.htm"
+        ):
+            item.update(
+                register_url=url, url="https://crtc.gc.ca/eng/archive/2022/2022-131.htm"
+            )
         if item not in docs:
             docs.append(item)
     links = [
@@ -102,16 +111,25 @@ def normalize(r):
 
 def ruling(raw):
     soup = parse(raw.decode("utf-8-sig", errors="replace"))
-    title = clean(soup.title.text if soup.title else "").split("|")[0].strip()
-    date = docdate(
-        " ".join(
-            clean(x.text)
-            for x in soup.select("p")
-            if re.search(r"Gatineau|Ottawa", x.text)
-        )[:250]
-    )
-    if "Decision" not in title or not date:
-        raise ValueError("No dated decision heading")
+    heading = soup.select_one("main h1") or soup.h1 or soup.title
+    title = clean(heading.get_text(" ") if heading else "").split("|")[0].strip()
+    if not re.search(r"\b(Decision|Order)\b", title):
+        raise ValueError("No ruling heading")
+    # Some Commission pages abbreviate the year. Accept it only when the
+    # explicit four-digit ruling year agrees. Never use a cited case date.
+    date = ""
+    for p in soup.select("p"):
+        line = clean(p.get_text(" "))
+        if not re.match(r"^(Ottawa|Gatineau)\b", line):
+            continue
+        date = docdate(line)
+        short = re.search(r"\b(\d{1,2} [A-Za-z]+) (\d\d)\b", line)
+        if not date and short and "20" + short[2] + "-" in title:
+            date = docdate(short[1] + " 20" + short[2])
+        if date:
+            break
+    if not date:
+        raise ValueError("No dated ruling heading")
     return dict(title=title, date=date)
 
 
