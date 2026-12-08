@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "crtcfile",
+  "title": "CRTC File",
+  "description": "Follow a CRTC application from its posting to the intervention deadline, public submissions and any linked decisions. Search by company, subject or file number.",
+  "category": "disclosures",
+  "tags": [
+    "CRTC",
+    "Part",
+    "1",
+    "telecommunications",
+    "broadcasting",
+    "decisions",
+    "applications",
+    "interventions",
+    "Bell",
+    "TELUS",
+    "Rogers"
+  ],
+  "icon": "radio-tower",
+  "url": "/crtcfile/",
+  "source": "https://github.com/jsdyer/crtcfile",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "CRTC Public Proceedings and linked Commission records. Dates and status follow the saved register. Check the official file before participating."
   }
 }
