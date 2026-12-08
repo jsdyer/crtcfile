@@ -29,13 +29,16 @@ async function start() {
     s.count +
     " telecom and broadcasting Part 1 applications posted since " +
     s.first +
-    ". Ruling headings dated so far · " +
+    ". Linked headings dated so far · " +
     s.dated +
     " of " +
     s.targets +
-    " distinct English HTML ruling links. Other dates come from register labels. New listings and edits are recorded from our first snapshot onward.";
+    " distinct English HTML links listed under decision codes. Other dates come from register labels. New listings and edits are recorded from our first snapshot onward.";
   const keys = ["q", "sector", "stage", "kind"],
     p = query();
+  const years=Object.keys(s.files).sort();
+  for(const year of [...years].reverse())$("year").add(new Option(year,year));
+  $("year").value=years.includes(p.get("year"))?p.get("year"):"";
   for (const k of keys) $(k).value = p.get(k) || "";
   let id = p.get("file") || s.featured,
     found = [];
@@ -44,7 +47,7 @@ async function start() {
     id = r?.id || "";
     state({
       ...Object.fromEntries(keys.map((k) => [k, $(k).value])),
-      file: id,
+      file: id,year:$("year").value,
     });
     $("pick").value = id;
     for (const b of $("list").children)
@@ -104,7 +107,20 @@ async function start() {
     );
   }
   function filter() {
-    found = rows.filter((r) => matches(r, ...keys.map((k) => $(k).value)));
+    const filters=keys.map(k=>$(k).value);
+    const matching=rows.filter(r=>matches(r,...filters));
+    const counts=new Map(years.map(y=>[y,0]));
+    for(const r of matching){const y=r.posted.slice(0,4);counts.set(y,counts.get(y)+1)}
+    const peak=Math.max(1,...counts.values());
+    $("years").replaceChildren();
+    for(const [year,n] of counts){
+      const b=el("button",year+" · "+n);
+      b.style.setProperty("--size",100*n/peak+"%");
+      b.setAttribute("aria-pressed",String($("year").value===year));
+      b.onclick=()=>{$("year").value=$("year").value===year?"":year;filter();$("year").focus()};
+      $("years").append(b);
+    }
+    found=matching.filter(r=>r.posted.startsWith($("year").value));
     $("count").textContent =
       found.length +
       " of " +

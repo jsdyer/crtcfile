@@ -10,3 +10,12 @@ def check(p, w):
     p.reload()
     p.wait_for_selector(ready)
     assert p.input_value("#q") == "2026-0346-4"
+
+    p.fill("#q", "")
+    p.click("#trend summary")
+    p.locator("#years button").first.click()
+    assert p.input_value("#year") == "2011"
+    assert p.locator("#list button").count() == 10
+    p.reload()
+    p.wait_for_selector(ready)
+    assert p.input_value("#year") == "2011"

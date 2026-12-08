@@ -18,3 +18,9 @@ class Records(unittest.TestCase):
         self.assertEqual(c.ruling(raw)["date"], "2026-07-17")
         with self.assertRaises(ValueError):
             c.ruling(raw.replace(b"July 26", b"July 24"))
+
+    def test_dateline_after_line_break_but_not_a_citation(self):
+        raw = b"<h1>Telecom Notice of Consultation CRTC 2020-1</h1><p>See Ottawa, 4 June 2019</p><p>Reference to application<br>Ottawa, 26 October 2020</p>"
+        self.assertEqual(c.ruling(raw)["date"], "2020-10-26")
+        with self.assertRaises(ValueError):
+            c.ruling(raw.replace(b"<br>", b" "))

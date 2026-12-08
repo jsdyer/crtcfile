@@ -113,15 +113,21 @@ def ruling(raw):
     soup = parse(raw.decode("utf-8-sig", errors="replace"))
     heading = soup.select_one("main h1") or soup.h1 or soup.title
     title = clean(heading.get_text(" ") if heading else "").split("|")[0].strip()
-    if not re.search(r"\b(Decision|Order)\b", title):
+    if not re.search(r"\b(Decision|Order|Notice of Consultation)\b", title):
         raise ValueError("No ruling heading")
     # Some Commission pages abbreviate the year. Accept it only when the
     # explicit four-digit ruling year agrees. Never use a cited case date.
     date = ""
     for p in soup.select("p"):
-        line = clean(p.get_text(" "))
-        if not re.match(r"^(Ottawa|Gatineau)\b", line):
+        for br in p.find_all("br"):
+            br.replace_with("\n")
+        line = "\n".join(clean(part) for part in p.get_text(" ").splitlines())
+        dateline = re.search(
+            r"(?m)^(?:Ottawa|Gatineau),?\s+\d{1,2} [A-Za-z]+ (?:20)?\d{2}\b", line
+        )
+        if not dateline:
             continue
+        line = dateline[0]
         date = docdate(line)
         short = re.search(r"\b(\d{1,2} [A-Za-z]+) (\d\d)\b", line)
         if not date and short and "20" + short[2] + "-" in title:
@@ -191,7 +197,13 @@ def collect(cache=None):
             if a == b:
                 continue
             changes = (
-                ["new listing"]
+                [
+                    (
+                        "historical import"
+                        if int(b["posted"][:4]) < prior.get("first", 0)
+                        else "new listing"
+                    )
+                ]
                 if not a
                 else (
                     ["absent from this register capture"]

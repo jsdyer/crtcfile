@@ -3,16 +3,16 @@
 Follow a CRTC application from its posting to the intervention deadline, public submissions and any linked decisions. Search by company, subject or file number.
 
 <!-- coolcode:guide -->
-Open the TELUS device unlocking file, follow the intervention links and read the decision. Filter the register to find other applications by the same company.
+Open the TELUS device unlocking file, follow the intervention links and read the decision. Open the annual chart to compare posting years for a company and select a bar to see its files.
 <!-- /coolcode:guide -->
 
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize
 
-Edit config.json to change the register scope. This collection follows the CRTC English public proceedings list, telecom and broadcasting Part 1 entries posted from 2022. French subject text is searchable when supplied. The Commission retains rights to its records. We retain factual index fields and point directly to public filings without copying submissions or contact lists.
+Edit config.json to change the register scope. This collection follows the CRTC English public proceedings list, telecom and broadcasting Part 1 entries posted from 2011. French subject text is searchable when supplied. The Commission retains rights to its records. We retain factual index fields and point directly to public filings without copying submissions or contact lists.
 
-scripts/collect.py uses the nine-digit application key, validates uniqueness and refuses unexpectedly short registers. It saves content-addressed annual files, records changed fields and links the preceding snapshot. Absence means only absence from the capture. On December 8, 2026 we corrected the broken register link for 2022-0102-8 after checking the application number in Broadcasting Decision 2022-131. Its original link remains in register_url. The resulting docs change records our correction. The separate decision index progressively checks dated English HTML headings in bounded batches. Unverified dates stay blank. The TELUS annotation is a manual reading of Decision 2026-306. Recheck that ruling when editing it.
+scripts/collect.py uses the nine-digit application key, validates uniqueness and refuses unexpectedly short registers. It saves content-addressed annual files, records changed fields and links the preceding snapshot. The December 2026 backfill labels pre-2022 records as historical imports. The chart counts distinct applications by posting year within the other active filters. The earliest and latest years can be partial. Absence means only absence from the capture. On December 8, 2026 we corrected the broken register link for 2022-0102-8 after checking the application number in Broadcasting Decision 2022-131. Its original link remains in register_url. The resulting docs change records our correction. The separate decision index progressively checks dated English HTML headings (including an occasional consultation notice under a decision code) in bounded batches. Unverified dates stay blank. The TELUS annotation is a manual reading of Decision 2026-306. Recheck that ruling when editing it.
 
 ## Collection and publication
 

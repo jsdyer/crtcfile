@@ -341,3 +341,4 @@ time {
     margin-bottom: 1rem;
   }
 }
+#trend{margin-top:.7rem}#trend summary{cursor:pointer;font-weight:700}#years{display:grid;gap:.35rem}#years button{text-align:left;color:#241727;background:linear-gradient(to right,#efbf7e var(--size),#fff var(--size))}#years [aria-pressed=true]{outline:3px solid #692043}
