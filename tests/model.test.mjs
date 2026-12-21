@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { matches, events } from "../web/model.mjs";
+import { matches, events, orderFiles } from "../web/model.mjs";
 const r = {
   id: "202603464",
   company: "Société",
@@ -20,3 +20,11 @@ test("unknown dates stay separate", () =>
     events(r, { d: { date: "2026-11-27" } }).map((x) => x.date),
     [r.posted, "2026-11-27", ""],
   ));
+test("order retains ties and puts missing deadlines last", () => {
+  const a = { posted: "2025-11-01" }, b = { posted: "2025-07-20", deadline: "2025-08-01" };
+  const c = { posted: "2025-07-19", deadline: b.deadline };
+  const rows = [a, b, c];
+  assert.deepEqual(orderFiles(rows, "oldest"), [c, b, a]);
+  assert.deepEqual(orderFiles(rows, "deadline"), [b, c, a]);
+  assert.deepEqual(orderFiles(rows, ""), [a, b, c]);
+});

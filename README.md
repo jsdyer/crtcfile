@@ -6,6 +6,11 @@ Follow a CRTC application from its posting to the intervention deadline, public 
 Open the TELUS device unlocking file, follow the intervention links and read the decision. Open the annual chart to compare posting years for a company and select a bar to see its files.
 <!-- /coolcode:guide -->
 
+Sort files by newest or oldest posting, or by the latest listed deadline.
+Undated deadlines fall last. Confirm current deadlines on the official register.
+Use Previous and Next to step through the filtered records. Sharing retains
+the order and selected application, including when browsing from a phone.
+
 By Jeffrey Dyer. Free access without an account. The public interface reads saved files. Searches stay in the browser. Shared URLs can contain the selection.
 
 ## Expand or customize

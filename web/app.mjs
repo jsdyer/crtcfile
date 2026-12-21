@@ -10,7 +10,7 @@ import {
   status,
   stamp,
 } from "./shared.mjs";
-import { matches, events } from "./model.mjs";
+import { matches, events, orderFiles } from "./model.mjs";
 async function start() {
   const [s, dates, changes] = await Promise.all(
     ["status", "decisions", "changes"].map((x) => get("./data/" + x + ".json")),
@@ -40,14 +40,20 @@ async function start() {
   for(const year of [...years].reverse())$("year").add(new Option(year,year));
   $("year").value=years.includes(p.get("year"))?p.get("year"):"";
   for (const k of keys) $(k).value = p.get(k) || "";
+  $("order").value = ["deadline", "oldest"].includes(p.get("order")) ? p.get("order") : "";
   let id = p.get("file") || s.featured,
     found = [];
   function show() {
-    const r = found.find((x) => x.id === id) || found[0];
+    const at = Math.max(0, found.findIndex(x => x.id === id));
+    const r = found[at];
+    $("browse").hidden = !r;
+    $("prev").disabled = at === 0;
+    $("next").disabled = at >= found.length - 1;
+    $("position").textContent = r ? (at + 1) + " of " + found.length : "";
     id = r?.id || "";
     state({
       ...Object.fromEntries(keys.map((k) => [k, $(k).value])),
-      file: id,year:$("year").value,
+      file: id, year: $("year").value, order: $("order").value,
     });
     $("pick").value = id;
     for (const b of $("list").children)
@@ -67,6 +73,13 @@ async function start() {
       el("div", r.company),
     );
     box.append(h);
+    const keyDates = el("div", null, "key-dates");
+    for (const [label, value] of [["Posted", r.posted], ["Listed deadline", r.deadline]]) {
+      const t = el("div");
+      t.append(el("small", label), el(value ? "time" : "span", value || "Not listed"));
+      keyDates.append(t);
+    }
+    box.append(keyDates);
     const decision = r.docs.find((x) => x.url.endsWith("/2026-306.htm"));
     if (id === "202603464" && decision) {
       const a = el(
@@ -120,12 +133,14 @@ async function start() {
       b.onclick=()=>{$("year").value=$("year").value===year?"":year;filter();$("year").focus()};
       $("years").append(b);
     }
-    found=matching.filter(r=>r.posted.startsWith($("year").value));
+    const order = $("order").value;
+    found = orderFiles(matching.filter(r => r.posted.startsWith($("year").value)), order);
+    $("caution").hidden = order !== "deadline";
     $("count").textContent =
       found.length +
       " of " +
       rows.length +
-      " files · newest postings first · register checked " +
+      " files · register checked " +
       stamp(s.checked_at);
     $("list").replaceChildren();
     select(
@@ -143,6 +158,7 @@ async function start() {
         el("small", r.company),
         el("small", [r.posted, r.number, r.status].join(" · ")),
       );
+      if (order === "deadline") b.append(el("small", "Listed deadline · " + (r.deadline || "Not listed"), "by-date"));
       b.onclick = () => {
         id = r.id;
         show();
@@ -150,17 +166,34 @@ async function start() {
       $("list").append(b);
     }
     show();
+    align();
+  }
+  function align() {
     const b = $("list").querySelector("[aria-pressed=true]");
     if (b) $("list").scrollTop = b.offsetTop - $("list").offsetTop;
   }
+  function move(offset) {
+    const entry = found[found.findIndex(r => r.id === id) + offset];
+    if (!entry) return;
+    id = entry.id;
+    show();
+    align();
+    if (document.activeElement === document.body || document.activeElement.disabled)
+      $(offset > 0 ? "prev" : "next").focus({ preventScroll: true });
+  }
+  $("prev").onclick = () => move(-1);
+  $("next").onclick = () => move(1);
+  $("order").onchange = () => { id = ""; filter(); };
   $("pick").onchange = (e) => {
     id = e.target.value;
     show();
+    align();
   };
   $("filters").oninput = filter;
   $("filters").onsubmit = (e) => e.preventDefault();
   $("filters").onreset = () =>
     setTimeout(() => {
+      $("order").value = "";
       id = s.featured;
       filter();
     }, 0);

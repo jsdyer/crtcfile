@@ -43,3 +43,11 @@ export function events(r, dates) {
     })),
   ].sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
 }
+
+export function orderFiles(rows, order) {
+  // The register arrives newest first. Preserve source order for tied dates.
+  if (order === "oldest") return [...rows].sort((a, b) => a.posted.localeCompare(b.posted));
+  if (order === "deadline")
+    return [...rows].sort((a, b) => (b.deadline || "").localeCompare(a.deadline || ""));
+  return rows;
+}

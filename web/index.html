@@ -5,8 +5,44 @@
 <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to the tool</a>
-<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code ↗</a></div></header>
-<main id="main" class="wrap"><div class="intro"><div class="eyebrow">Public proceedings  /  Canada</div><h1>CRTC File</h1><p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<header class="mast"><div class="wrap"><a href="/">CoolCode.ca</a> / <a href="./">{{TITLE}}</a><a class="right" href="{{SOURCE_URL}}">Source code</a></div></header>
+<main id="main" class="wrap"><div class="intro">
+  <div class="heading">
+    <div class="eyebrow">Telecom &amp; broadcasting &nbsp; / &nbsp; Part 1</div>
+    <h1>CRTC File</h1>
+    <p class="lead">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+  </div>
+  <svg class="air" viewBox="0 0 400 220" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="evening" x2="0" y2="1">
+        <stop stop-color="#fff2b7"/><stop offset="1" stop-color="#f67550"/>
+      </linearGradient>
+      <pattern id="windows" width="10" height="12" patternUnits="userSpaceOnUse"><path fill="#ffa880" d="M1 4h4v6H1z"/></pattern>
+    </defs>
+    <circle cx="231" cy="108" r="96" fill="url(#evening)"/>
+    <path d="M5 154L78 106 116 126 201 82 277 146 331 103 398 149V189H5Z" fill="#a14f62"/>
+    <path d="M6 172L74 148 108 156 135 139 175 159 249 128 285 151 336 128 399 162V198H6Z" fill="#743049"/>
+    <path d="M202 195V152H225V131H248V111H270V158H285V125H296V109H324V150H333V137H368V189H390V198Z" fill="#301929"/>
+    <path d="M253 118h13v28h-13zM300 114h22v37h-22zM340 146h22v42h-22z" fill="url(#windows)"/>
+    <g stroke="#461b36" stroke-width="4" stroke-linejoin="round">
+      <path d="M185 197L211 47L236 198M197 128L231 166H191L225 128H197L220 99H201L216 76H207" />
+      <path d="M211 51V30"/>
+      <circle cx="211" cy="35" r="5" fill="#e65c42" stroke-width="2"/>
+      <path d="M193 26Q183 38 193 48M229 26Q239 38 229 48M181 17Q162 36 181 58M241 17Q260 36 241 58" stroke-linecap="round"/>
+    </g>
+    <path d="M7 194H399" stroke="#ffd39d" stroke-width="3"/>
+    <g stroke="#301929" stroke-width="2" stroke-linejoin="round">
+      <path d="M33 110V96H98L111 108H180V201H33Z" fill="#dc795a"/>
+      <path d="M54 160L41 76L138 62L159 153Z" fill="#fdeac8"/>
+      <path d="M72 86L163 92L155 164H64Z" fill="#fffbeb"/>
+      <path d="M86 97L148 101M85 106L131 109M84 115L146 119"/>
+      <path d="M33 201L20 132H111L124 123H189L180 201Z" fill="#ffb954"/>
+      <path d="M43 146H115V169H43Z" fill="#fffbeb"/>
+      <path d="M52 157H97M101 157H107" stroke-width="4"/>
+    </g>
+    <path d="M31 209H211M221 209H274" stroke="#dc795a" stroke-width="3"/>
+  </svg>
+</div>
 <noscript>Enable JavaScript for the explorer. <a href="./data/status.json">Download the archive index</a>.</noscript>
 <p id="notice" role="status">Opening saved records…</p>
 <form class="panel row" id="filters" role="search">
@@ -15,7 +51,22 @@
 <label>Register status<select id="stage"><option value="">Any status</option><option>Open</option><option>Closed</option></select></label>
 <label>Linked evidence<select id="kind"><option value="">All files</option><option value="intervention">Interventions listed</option><option value="decision">Decision code listed</option></select></label><button type="reset">Reset</button></form>
 <details class="panel" id="trend"><summary>Applications by posting year</summary><p>Counts follow your company, sector, status and evidence filters. Choose a bar to see its files. The first and current years may be partial.</p><div id="years"></div></details>
-<p id="count" role="status"></p><div class="split"><section aria-label="Matching applications"><label class="mobile">Choose a file<select id="pick"></select></label><div id="list"></div></section><article id="detail" class="panel"></article></div>
+<div class="toolbar">
+  <p id="count" role="status"></p>
+  <label>Sort files <select id="order">
+    <option value="">Newest posting</option>
+    <option value="oldest">Oldest posting</option>
+    <option value="deadline">Latest listed deadline</option>
+  </select></label>
+</div>
+<p class="hint" id="caution" hidden>These are the register’s listed dates. Confirm current deadlines and extensions with the CRTC.</p><div class="split"><section aria-label="Matching applications"><label class="mobile">Choose a file<select id="pick"></select></label><div id="list"></div></section><div class="reading">
+  <nav id="browse" aria-label="Matching files" hidden>
+    <button id="prev" aria-label="Previous file">← Previous</button>
+    <span id="position" role="status"></span>
+    <button id="next" aria-label="Next file">Next →</button>
+  </nav>
+  <article id="detail" class="panel"></article>
+</div></div>
 <p><a id="share">Link to this selection</a> · <a href="./data/editions.json">Register editions</a> · <a href="./data/changes.json">Changes since collection began</a></p>
 <h2>Reading the file</h2><p id="coverage"></p><p>Open and closed are the register’s labels. A closed comment period alone cannot tell you the outcome. A linked ruling can address just one request. We use the heading of the original document when available, including orders and consultation notices listed under a decision code. Check the Commission’s current deadline, any extensions and participation instructions in the <a id="official">official register</a>. Search there by application number.</p><p>Only links supplied on the Part 1 entry are associated with a file. The timeline uses dates printed on the record or in a verified ruling heading. Undated links stay separate. A missing link says nothing about whether someone participated. ZIP files can contain several documents.</p><p id="checked"></p>
 <footer><p><a href="/ccts-ledger/">Telecom complaints in CCTS Ledger</a> · <a href="/documenttrail/">Document Trail</a></p><p>By Jeffrey Dyer · <a href="./data/status.json">Collection status and data</a> · <a href="https://github.com/jsdyer/crtcfile#readme">Method and code</a> · {{ISSUE_LINK}}</p><p>Search and comparison run in your browser. Opening a source visits the publisher. Shared links include your selection.</p></footer></main></body></html>
